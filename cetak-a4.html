@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cetak A4 Flashcard &amp; Lembar Aktivitas — Belajar Tubuh &amp; Diriku</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=Pinyon+Script&display=swap">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="print-a4.css">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="print-toolbar">
+    <div class="toolbar-info">
+      <span class="toolbar-title">Cetak A4 — Flashcard Bilingual &amp; Lembar Aktivitas Anak RA</span>
+      <span class="toolbar-sub">Terbaca otomatis dari data/tema.js · 100% offline-ready · Save as PDF (Margins: None, Background graphics: On)</span>
+    </div>
+    <div class="toolbar-actions">
+      <select class="tool-select" id="select-theme-filter" aria-label="Filter tema cetak">
+        <option value="all">Semua Tema + Lembar Aktivitas</option>
+      </select>
+      <a href="index.html" class="tool-btn">Kembali ke Aplikasi</a>
+      <button type="button" id="btn-print-a4" class="tool-btn is-primary">Cetak / Simpan PDF</button>
+    </div>
+  </header>
+
+  <main class="print-canvas" id="sheets-host"></main>
+
+  <script src="data/tema.js"></script>
+  <script src="assets/svg-art.js"></script>
+  <script src="logic.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const DATA = window.BELAJAR_TEMA_DATA;
+      const ART = window.BelajarSvgArt;
+      const L = window.BelajarTubuhLogic;
+      const host = document.getElementById("sheets-host");
+      const select = document.getElementById("select-theme-filter");
+      if (!DATA || !ART || !L || !host || !select) return;
+
+      DATA.themes.forEach((t) => {
+        const opt = document.createElement("option");
+        opt.value = t.id;
+        opt.textContent = `Flashcard: ${t.judulId}`;
+        select.appendChild(opt);
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const initialTema = params.get("tema") || "all";
+      if (initialTema !== "all" && DATA.themes.some((t) => t.id === initialTema)) {
+        select.value = initialTema;
+      }
+
+      function renderFlashcardPages(filterId) {
+        const cards = [];
+        DATA.themes.forEach((theme) => {
+          if (filterId !== "all" && theme.id !== filterId) return;
+          theme.items.forEach((item) => {
+            cards.push({ theme, item });
+          });
+        });
+
+        const pages = L.chunkArray(cards, 8);
+        return pages
+          .map((chunk, idx) => {
+            const cardsHtml = chunk
+              .map(({ theme, item }) => `
+                <article class="flashcard">
+                  <span class="flashcard-tag">${L.escapeHtml(theme.judulId)}</span>
+                  ${ART.renderCardIllustration(item.id)}
+                  <div>
+                    <h2 class="flashcard-id">${L.escapeHtml(item.labelId)}</h2>
+                    <p class="flashcard-en">${L.escapeHtml(item.labelEn)}</p>
+                    <p class="flashcard-desc">${L.escapeHtml(item.fungsiId)}</p>
+                  </div>
+                </article>
+              `)
+              .join("");
+
+            return `
+              <section class="doc-page" aria-label="Lembar Flashcard ${idx + 1}">
+                <header class="sheet-head">
+                  <h1 class="sheet-title">Kartu Flashcard Bilingual (ID / EN) — Lembar ${idx + 1} dari ${pages.length}</h1>
+                  <span class="sheet-kicker">Potong mengikuti garis putus-putus</span>
+                </header>
+                <div class="sheet-body">
+                  <div class="flashcard-grid">${cardsHtml}</div>
+                </div>
+                <footer class="sheet-foot">
+                  <span>Belajar Tubuh &amp; Diriku · RA Desa Sindangjawa</span>
+                  <span>KKN Terbang ke Puntang · SY-4</span>
+                </footer>
+              </section>
+            `;
+          })
+          .join("");
+      }
+
+      function renderBodyColoringSheet() {
+        const bodyTheme = L.getThemeById(DATA.themes, "anggota-tubuh");
+        const words = bodyTheme
+          ? bodyTheme.items.map((x) => `${x.labelId} (${x.labelEn})`).join("  ·  ")
+          : "";
+        return `
+          <section class="doc-page" aria-label="Lembar Mewarnai dan Tunjuk Anggota Tubuh">
+            <header class="sheet-head is-bw">
+              <h1 class="sheet-title">Lembar Mewarnai &amp; Kenali Anggota Tubuh (UL-5)</h1>
+              <span class="sheet-kicker">Tulis nama bagian tubuh di kotak kosong lalu warnai</span>
+            </header>
+            <div class="sheet-body">
+              <div class="student-bar">
+                <div>Nama: <span class="student-line"></span></div>
+                <div>Tanggal: <span class="student-line" style="min-width:30mm;"></span></div>
+              </div>
+              <div class="coloring-wrap">
+                ${ART.renderBodyHotspotSvg({ outlineOnly: true })}
+              </div>
+              <div class="word-bank">
+                <strong>Pilihan kata / Word bank:</strong><br>${L.escapeHtml(words)}
+              </div>
+            </div>
+            <footer class="sheet-foot">
+              <span>Aktivitas Kelas RA Desa Sindangjawa</span>
+              <span>KKN Terbang ke Puntang · Hitam-Putih Hemat Tinta</span>
+            </footer>
+          </section>
+        `;
+      }
+
+      function buildRotatedLabels(items) {
+        if (items.length <= 1) return items;
+        return items.slice(2).concat(items.slice(0, 2));
+      }
+
+      function renderMatchingSheet() {
+        const indra = L.getThemeById(DATA.themes, "panca-indra");
+        const emosi = L.getThemeById(DATA.themes, "emosi-dasar");
+        const indraLabels = buildRotatedLabels(indra.items);
+        const emosiLabels = buildRotatedLabels(emosi.items);
+
+        const renderRows = (leftItems, rightLabels) =>
+          leftItems
+            .map((it, idx) => {
+              const target = rightLabels[idx];
+              return `
+                <div class="match-row">
+                  <div class="match-icon">${ART.renderCardIllustration(it.id, { bw: true })}</div>
+                  <div class="match-dots" aria-hidden="true">
+                    <span class="match-dot"></span>
+                    <span class="match-dot"></span>
+                  </div>
+                  <div class="match-label-box">
+                    ${L.escapeHtml(target.labelId)}
+                    <span class="match-label-sub">${L.escapeHtml(target.labelEn)}</span>
+                  </div>
+                </div>
+              `;
+            })
+            .join("");
+
+        return `
+          <section class="doc-page" aria-label="Lembar Menjodohkan Panca Indra dan Emosi Dasar">
+            <header class="sheet-head is-bw">
+              <h1 class="sheet-title">Lembar Menjodohkan: Panca Indra &amp; Emosi Dasar</h1>
+              <span class="sheet-kicker">Tarik garis dari titik gambar ke nama yang tepat</span>
+            </header>
+            <div class="sheet-body">
+              <div class="student-bar">
+                <div>Nama: <span class="student-line"></span></div>
+                <div>Tanggal: <span class="student-line" style="min-width:30mm;"></span></div>
+              </div>
+              <div>
+                <h2 class="match-group-title">A. Panca Indra / Five Senses (UL-5)</h2>
+                <div class="match-list">${renderRows(indra.items, indraLabels)}</div>
+              </div>
+              <div style="margin-top:4px;">
+                <h2 class="match-group-title">B. Emosi Dasar / Basic Emotions (UL-2)</h2>
+                <div class="match-list">${renderRows(emosi.items, emosiLabels)}</div>
+              </div>
+            </div>
+            <footer class="sheet-foot">
+              <span>Aktivitas Kelas RA Desa Sindangjawa</span>
+              <span>KKN Terbang ke Puntang · Hitam-Putih Hemat Tinta</span>
+            </footer>
+          </section>
+        `;
+      }
+
+      function render() {
+        const filterId = select.value;
+        let html = renderFlashcardPages(filterId);
+        if (filterId === "all") {
+          html += renderBodyColoringSheet();
+          html += renderMatchingSheet();
+        } else if (filterId === "anggota-tubuh") {
+          html += renderBodyColoringSheet();
+        } else if (filterId === "panca-indra" || filterId === "emosi-dasar") {
+          html += renderMatchingSheet();
+        }
+        host.innerHTML = html;
+      }
+
+      select.addEventListener("change", render);
+      document.getElementById("btn-print-a4")?.addEventListener("click", () => window.print());
+      render();
+    })();
+  </script>
+</body>
+</html>

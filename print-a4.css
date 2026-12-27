@@ -1,0 +1,374 @@
+/* Stylesheet cetak A4 otomatis "Belajar Tubuh & Diriku" (Flashcard + Mewarnai + Menjodohkan) */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--prim-sky-100);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+.print-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 20px;
+  background: var(--color-chalk-bg);
+  color: var(--color-text-on-dark);
+  border-bottom: 4px solid var(--color-chalk-frame);
+}
+
+.toolbar-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.toolbar-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-surface);
+}
+
+.toolbar-sub {
+  font-size: 12px;
+  color: var(--color-submenu-paper);
+}
+
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tool-select {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 2px solid rgba(255, 253, 247, 0.35);
+  background: var(--color-chalk-surface);
+  color: var(--color-surface);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tool-btn {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 2px solid rgba(255, 253, 247, 0.35);
+  background: transparent;
+  color: var(--color-surface);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.tool-btn.is-primary {
+  background: var(--color-kiosk-frame);
+  border-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.print-canvas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 12px 36px;
+}
+
+.doc-page {
+  width: 210mm;
+  height: 297mm;
+  padding: 9mm 11mm 8mm;
+  background: var(--color-surface);
+  box-shadow: var(--prim-shadow-page);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+}
+
+.doc-page:last-of-type {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+.sheet-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 5px;
+  margin-bottom: 8px;
+  border-bottom: 2.5px solid var(--color-tab-active);
+  flex-shrink: 0;
+}
+
+.sheet-head.is-bw {
+  border-bottom-color: var(--color-text);
+}
+
+.sheet-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.sheet-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+.sheet-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sheet-foot {
+  margin-top: auto;
+  padding-top: 4px;
+  border-top: 1px solid var(--color-border-soft);
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+/* ==================== FLASHCARD 2 x 4 ==================== */
+.flashcard-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: 4mm;
+}
+
+.flashcard {
+  border: 1.5px dashed var(--color-text-muted);
+  border-radius: 10px;
+  padding: 3.5mm 4mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  background: var(--color-surface);
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+}
+
+.flashcard-tag {
+  font-size: 8px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-tab-idle);
+}
+
+.flashcard svg {
+  width: 22mm;
+  height: 22mm;
+  flex-shrink: 0;
+}
+
+.flashcard-id {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.15;
+}
+
+.flashcard-en {
+  margin: 1px 0 0;
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--color-tab-active);
+}
+
+.flashcard-desc {
+  margin: 2px 0 0;
+  font-size: 8.5px;
+  line-height: 1.3;
+  color: var(--color-text-secondary);
+}
+
+/* ==================== LEMBAR MEWARNAI ANGGOTA TUBUH ==================== */
+.student-bar {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  gap: 12px;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding-bottom: 4px;
+  flex-shrink: 0;
+}
+
+.student-line {
+  display: inline-block;
+  border-bottom: 1.5px dashed var(--color-text);
+  min-width: 48mm;
+  height: 12px;
+}
+
+.coloring-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  border: 2px solid var(--color-text);
+  border-radius: 12px;
+  padding: 6mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.coloring-wrap svg {
+  width: 100%;
+  max-width: 162mm;
+  max-height: 198mm;
+  height: auto;
+}
+
+.word-bank {
+  border: 1.5px dashed var(--color-text);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 9.8px;
+  line-height: 1.45;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* ==================== LEMBAR MENJODOHKAN ==================== */
+.match-group-title {
+  margin: 2px 0 3px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.match-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3mm;
+}
+
+.match-row {
+  display: grid;
+  grid-template-columns: 20mm 1fr 64mm;
+  gap: 6mm;
+  align-items: center;
+  padding: 2mm 4mm;
+  border: 1.2px solid var(--color-text);
+  border-radius: 8px;
+}
+
+.match-icon svg {
+  width: 14mm;
+  height: 14mm;
+  display: block;
+}
+
+.match-dots {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.match-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2px solid var(--color-text);
+  background: var(--color-surface);
+}
+
+.match-label-box {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.25;
+}
+
+.match-label-sub {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+@media print {
+  html,
+  body {
+    background: var(--color-surface);
+  }
+
+  .print-toolbar {
+    display: none !important;
+  }
+
+  .print-canvas {
+    padding: 0;
+    gap: 0;
+  }
+
+  .doc-page {
+    box-shadow: none;
+    margin: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+@media screen and (max-width: 820px) {
+  .print-canvas {
+    align-items: flex-start;
+    overflow-x: auto;
+  }
+}

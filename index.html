@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Belajar Tubuh &amp; Diriku — Platform Edukasi Anak RA Desa Sindangjawa</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=Pinyon+Script&display=swap">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="scene-bg" aria-hidden="true">
+    <svg class="scene-hills" viewBox="0 0 1440 220" preserveAspectRatio="none">
+      <path d="M0 110 Q280 30 620 96 T1440 72 L1440 220 L0 220 Z" fill="var(--color-hill-far)"/>
+      <path d="M0 148 Q380 86 820 146 T1440 120 L1440 220 L0 220 Z" fill="var(--color-hill-near)"/>
+    </svg>
+    <div class="scene-cloud is-left"></div>
+    <div class="scene-cloud is-right"></div>
+  </div>
+
+  <div class="app-shell">
+    <header class="sky-header">
+      <div class="brand-lockup">
+        <h1 class="app-title" id="app-title">Belajar Tubuh &amp; Diriku</h1>
+        <p class="app-subtitle">RA Desa Sindangjawa · Kec. Dukupuntang, Kab. Cirebon</p>
+      </div>
+      <div class="header-credit">
+        <span class="script-mark">Terbang ke Puntang</span>
+        <span class="credit-tag">SY-4 · UL-5 &amp; UL-2</span>
+      </div>
+    </header>
+
+    <main class="kiosk-layout">
+      <!-- KOLOM UTAMA: JENDELA KIOS BELAJAR -->
+      <section class="kiosk-stage-wrap" aria-label="Panggung Belajar">
+        <!-- 4 TAB TEMA PITA KERTAS -->
+        <nav class="ribbon-tabs" role="tablist" aria-label="Pilih tema belajar" id="theme-tabs"></nav>
+
+        <!-- BINGKAI JENDELA KIOS KAYU-KUNING -->
+        <div class="kiosk-frame">
+          <div class="kiosk-inner">
+            <!-- KARTU SUB-MENU GANTUNG BIRU MUDA -->
+            <div class="submenu-row">
+              <div class="submenu-paper" role="group" aria-label="Pilih mode belajar">
+                <button type="button" class="submenu-btn is-active" data-mode="kenali" id="btn-mode-kenali">KENALI</button>
+                <button type="button" class="submenu-btn" data-mode="tebak" id="btn-mode-tebak">TEBAK</button>
+                <a class="submenu-btn submenu-link" href="cetak-a4.html" id="link-submenu-print">CETAK A4</a>
+              </div>
+              <div class="theme-heading-block">
+                <h2 class="theme-title" id="theme-title">Anggota Tubuh</h2>
+                <p class="theme-title-sub" id="theme-title-sub" hidden></p>
+              </div>
+            </div>
+
+            <!-- BAR SOAL TEBAK (MUNCUL SAAT MODE TEBAK) -->
+            <div class="quiz-prompt-bar" id="quiz-prompt-bar" hidden>
+              <div class="quiz-prompt-copy">
+                <span class="quiz-kicker" id="quiz-kicker">Ayo Tebak</span>
+                <p class="quiz-prompt-text" id="quiz-prompt-text">Coba ketuk Mata!</p>
+                <p class="quiz-prompt-sub" id="quiz-prompt-sub" hidden></p>
+              </div>
+              <button type="button" class="quiz-replay-btn" id="btn-quiz-replay" aria-label="Putar ulang suara soal">
+                <span class="icon-slot" data-icon="volume"></span>
+                <span>Dengar</span>
+              </button>
+            </div>
+
+            <!-- PANGGUNG KONTEN (HOTSPOT TUBUH / KARTU TEMA) -->
+            <div class="stage-host" id="stage-host" aria-live="polite"></div>
+
+            <!-- PESAN KEAMANAN UTAMA (KHUSUS TEMA SENTUHAN AMAN) -->
+            <div class="safety-banner" id="safety-banner" hidden>
+              <span class="safety-icon" data-icon="shield"></span>
+              <div class="safety-copy">
+                <p class="safety-text-id" id="safety-text-id"></p>
+                <p class="safety-text-en" id="safety-text-en" hidden></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- BUNTING / BENDERA SEGITIGA DI TEPI BAWAH JENDELA -->
+          <div class="kiosk-bunting" aria-hidden="true">
+            <svg viewBox="0 0 720 34" preserveAspectRatio="none">
+              <path d="M0 4 Q180 18 360 12 T720 4" fill="none" stroke="var(--color-chalk-frame)" stroke-width="3" stroke-linecap="round"/>
+              <polygon points="36,7 72,10 52,32" fill="var(--color-bunting-1)"/>
+              <polygon points="108,11 146,13 126,33" fill="var(--color-bunting-2)"/>
+              <polygon points="184,13 222,13 202,33" fill="var(--color-bunting-3)"/>
+              <polygon points="260,12 298,11 279,32" fill="var(--color-bunting-4)"/>
+              <polygon points="336,11 374,10 356,31" fill="var(--color-bunting-1)"/>
+              <polygon points="414,10 452,9 434,30" fill="var(--color-bunting-2)"/>
+              <polygon points="492,9 530,8 511,29" fill="var(--color-bunting-3)"/>
+              <polygon points="568,8 606,6 588,28" fill="var(--color-bunting-4)"/>
+              <polygon points="642,6 680,4 662,27" fill="var(--color-bunting-2)"/>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL PAPAN TULIS KAYU: BINTANG, INFO AKTIF, BAHASA & CATATAN GURU -->
+      <aside class="chalkboard-panel" aria-label="Papan info dan pengaturan">
+        <div class="chalk-board">
+          <!-- BAHASA ID | EN | ID+EN -->
+          <div class="chalk-section">
+            <span class="chalk-label">Bahasa / Language</span>
+            <div class="lang-toggle" role="group" aria-label="Pilih bahasa">
+              <button type="button" class="lang-btn" data-lang="id">ID</button>
+              <button type="button" class="lang-btn" data-lang="en">EN</button>
+              <button type="button" class="lang-btn is-active" data-lang="both">ID+EN</button>
+            </div>
+          </div>
+
+          <!-- BINTANG CERIA -->
+          <div class="chalk-section">
+            <div class="stars-head">
+              <span class="chalk-label">Bintang Ceria</span>
+              <button type="button" class="chalk-mini-btn" id="btn-reset-stars" aria-label="Ulangi hitungan bintang">
+                <span class="icon-slot-sm" data-icon="reset"></span>
+                <span>Ulang</span>
+              </button>
+            </div>
+            <div class="stars-row" id="stars-row" aria-label="Jumlah bintang"></div>
+            <p class="stars-count" id="stars-count">0 bintang</p>
+          </div>
+
+          <!-- KARTU INFO ITEM AKTIF / UMPAN BALIK -->
+          <div class="chalk-section chalk-info-card" id="chalk-info-card" aria-live="polite">
+            <p class="feedback-pill" id="feedback-pill" hidden></p>
+            <h3 class="info-primary" id="info-primary">Pilih Bagian</h3>
+            <p class="info-secondary" id="info-secondary"></p>
+            <p class="info-fungsi" id="info-fungsi">Ketuk gambar atau kartu di samping untuk mendengar penjelasannya.</p>
+            <p class="info-fungsi-en" id="info-fungsi-en" hidden></p>
+            <button type="button" class="chalk-speak-btn" id="btn-speak-card">
+              <span class="icon-slot-sm" data-icon="volume"></span>
+              <span>Bacakan</span>
+            </button>
+          </div>
+
+          <!-- CATATAN GURU -->
+          <div class="chalk-section chalk-teacher-note">
+            <span class="chalk-label">Catatan Guru</span>
+            <p id="teacher-note-text">Ketuk bagian tubuh pada gambar untuk mendengar nama dan fungsinya.</p>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- BILAH KONTROL BAWAH BESAR -->
+    <footer class="bottom-bar" aria-label="Kontrol utama">
+      <button type="button" class="ctrl-btn" id="btn-sound-toggle" aria-pressed="true">
+        <span class="icon-slot" data-icon="volume" id="sound-icon-slot"></span>
+        <span id="sound-btn-label">SUARA</span>
+      </button>
+      <button type="button" class="ctrl-btn" id="btn-fullscreen">
+        <span class="icon-slot" data-icon="fullscreen" id="fs-icon-slot"></span>
+        <span id="fs-btn-label">LAYAR PENUH</span>
+      </button>
+      <button type="button" class="ctrl-btn is-accent" id="btn-shuffle">
+        <span class="icon-slot" data-icon="shuffle"></span>
+        <span>ACAK</span>
+      </button>
+      <a class="ctrl-btn ctrl-link" href="cetak-a4.html" id="link-bottom-print">
+        <span class="icon-slot" data-icon="printer"></span>
+        <span>CETAK A4</span>
+      </a>
+    </footer>
+
+    <p class="page-credit">
+      <span class="script-mark-sm">Terbang ke Puntang</span> · Program Belajar Anak RA Desa Sindangjawa · Dapat dipakai luring (offline) tanpa akun.
+    </p>
+  </div>
+
+  <script src="data/tema.js"></script>
+  <script src="assets/svg-art.js"></script>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

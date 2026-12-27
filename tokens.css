@@ -1,0 +1,157 @@
+/* Design Tokens — Belajar Tubuh & Diriku (Platform Edukasi Anak RA Desa Sindangjawa)
+ * Proker SY-4 · Kolaborasi UL-5 & UL-2 · KKN Terbang ke Puntang
+ * Three-layer architecture: Primitive -> Semantic -> Component
+ * UI polish methodology adapted from unslop by Damir Sokolovsky (@heydamir), CC BY 4.0
+ */
+
+:root {
+  /* ==================== LAYER 1: PRIMITIVE TOKENS ==================== */
+  --prim-sky-100: #DFF1FD;
+  --prim-sky-050: #EEF7FD;
+  --prim-sky-paper: #CBE7FA;
+  --prim-sky-paper-edge: #9AC9E8;
+  --prim-blue-600: #1D6FA5;
+  --prim-blue-700: #165680;
+  --prim-blue-800: #114364;
+
+  --prim-hill-light: #86C78E;
+  --prim-hill-dark: #5FA86B;
+  --prim-green-700: #1A5E3A;
+  --prim-green-900: #123D26;
+  --prim-green-100: #E4F3EA;
+  --prim-green-050: #F1F8F4;
+
+  --prim-marigold-400: #F5A623;
+  --prim-marigold-500: #E07A16;
+  --prim-marigold-700: #9A4D09;
+  --prim-orange-700: #C2510A;
+  --prim-orange-800: #9E4006;
+
+  --prim-amber-500: #F59E0B;
+  --prim-amber-100: #FEF3C7;
+  --prim-amber-800: #854D0E;
+
+  --prim-wood-700: #8B4513;
+  --prim-wood-800: #6B330C;
+  --prim-chalk-900: #2F3437;
+  --prim-chalk-800: #3D4347;
+
+  --prim-red-700: #A52820;
+  --prim-red-100: #FDECEA;
+  --prim-yellow-bunting: #F2B705;
+  --prim-teal-bunting: #2E8B7A;
+
+  --prim-cream-000: #FFFFFF;
+  --prim-cream-050: #FFFDF7;
+  --prim-cream-100: #F7F2E6;
+  --prim-cream-200: #EAE1CE;
+
+  --prim-ink-900: #1B2733;
+  --prim-ink-700: #3A4B5C;
+  --prim-ink-500: #556778;
+
+  --prim-font-display: "Fredoka", "Trebuchet MS", "Segoe UI", ui-rounded, sans-serif;
+  --prim-font-body: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --prim-font-script: "Pinyon Script", Georgia, serif;
+
+  --prim-space-1: 4px;
+  --prim-space-2: 8px;
+  --prim-space-3: 12px;
+  --prim-space-4: 16px;
+  --prim-space-5: 20px;
+  --prim-space-6: 24px;
+  --prim-space-8: 32px;
+
+  --prim-radius-sm: 8px;
+  --prim-radius-md: 12px;
+  --prim-radius-lg: 18px;
+  --prim-radius-xl: 24px;
+  --prim-radius-pill: 999px;
+
+  --prim-shadow-tactile-sm: 0 3px 0 rgba(27, 39, 51, 0.18);
+  --prim-shadow-tactile-md: 0 5px 0 rgba(154, 77, 9, 0.85);
+  --prim-shadow-tactile-wood: 0 6px 0 rgba(107, 51, 12, 0.9);
+  --prim-shadow-card: 0 4px 0 rgba(27, 39, 51, 0.14);
+  --prim-shadow-tab: 0 4px 0 rgba(17, 67, 100, 0.72);
+  --prim-shadow-tab-active: 0 4px 0 rgba(158, 64, 6, 0.88);
+  --prim-shadow-page: 0 10px 28px rgba(17, 23, 19, 0.16);
+
+  /* ==================== LAYER 2: SEMANTIC TOKENS ==================== */
+  --color-sky-top: var(--prim-sky-100);
+  --color-sky-bottom: var(--prim-sky-050);
+  --color-hill-far: var(--prim-hill-light);
+  --color-hill-near: var(--prim-hill-dark);
+
+  --color-surface: var(--prim-cream-000);
+  --color-surface-warm: var(--prim-cream-050);
+  --color-surface-sand: var(--prim-cream-100);
+  --color-border-soft: var(--prim-cream-200);
+
+  --color-text: var(--prim-ink-900);
+  --color-text-secondary: var(--prim-ink-700);
+  --color-text-muted: var(--prim-ink-500);
+  --color-text-on-dark: var(--prim-cream-050);
+  --color-text-on-accent: var(--prim-cream-000);
+
+  --color-kiosk-frame: var(--prim-marigold-400);
+  --color-kiosk-lip: var(--prim-marigold-500);
+  --color-kiosk-shade: var(--prim-marigold-700);
+
+  --color-tab-active: var(--prim-orange-700);
+  --color-tab-active-shade: var(--prim-orange-800);
+  --color-tab-idle: var(--prim-blue-600);
+  --color-tab-idle-hover: var(--prim-blue-700);
+  --color-tab-idle-shade: var(--prim-blue-800);
+
+  --color-submenu-paper: var(--prim-sky-paper);
+  --color-submenu-edge: var(--prim-sky-paper-edge);
+
+  --color-chalk-bg: var(--prim-chalk-900);
+  --color-chalk-surface: var(--prim-chalk-800);
+  --color-chalk-frame: var(--prim-wood-700);
+  --color-chalk-shade: var(--prim-wood-800);
+
+  --color-safe: var(--prim-green-700);
+  --color-safe-dark: var(--prim-green-900);
+  --color-safe-soft: var(--prim-green-050);
+  --color-safe-tint: var(--prim-green-100);
+
+  --color-warn: var(--prim-amber-800);
+  --color-warn-soft: var(--prim-amber-100);
+  --color-star: var(--prim-amber-500);
+
+  --color-alert: var(--prim-red-700);
+  --color-alert-soft: var(--prim-red-100);
+
+  --color-bunting-1: var(--prim-orange-700);
+  --color-bunting-2: var(--prim-yellow-bunting);
+  --color-bunting-3: var(--prim-teal-bunting);
+  --color-bunting-4: var(--prim-blue-600);
+
+  --font-display: var(--prim-font-display);
+  --font-body: var(--prim-font-body);
+  --font-script: var(--prim-font-script);
+
+  /* ==================== LAYER 3: COMPONENT TOKENS ==================== */
+  --focus-ring: 3px solid var(--prim-blue-800);
+  --focus-ring-light: 3px solid var(--prim-amber-500);
+
+  --touch-min: 56px;
+  --touch-lg: 64px;
+
+  --kiosk-border: 6px solid var(--color-kiosk-lip);
+  --kiosk-shadow: var(--prim-shadow-tactile-md);
+  --chalk-border: 8px solid var(--color-chalk-frame);
+  --chalk-shadow: var(--prim-shadow-tactile-wood);
+
+  --card-bg: var(--color-surface);
+  --card-border: 3px solid var(--color-border-soft);
+  --card-border-active: 3px solid var(--color-tab-active);
+  --card-shadow: var(--prim-shadow-card);
+
+  --ctrl-bg: var(--color-blue-600, var(--prim-blue-600));
+  --ctrl-fg: var(--color-text-on-accent);
+  --ctrl-shadow: var(--prim-shadow-tab);
+  --ctrl-bg-active: var(--color-tab-active);
+  --ctrl-shadow-active: var(--prim-shadow-tab-active);
+}

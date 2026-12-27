@@ -1,0 +1,925 @@
+/* Stylesheet utama "Belajar Tubuh & Diriku" — Jendela Kios Belajar Anak RA
+ * Seluruh warna, ukuran, shadow, dan font memakai token 3 lapis dari tokens.css.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: linear-gradient(180deg, var(--color-sky-top) 0%, var(--color-sky-bottom) 74%, var(--color-hill-far) 100%);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* ==================== LATAR LANGIT & BUKIT ==================== */
+.scene-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.scene-hills {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 210px;
+}
+
+.scene-cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: var(--prim-radius-pill);
+}
+
+.scene-cloud.is-left {
+  width: 180px;
+  height: 46px;
+  top: 44px;
+  left: 4%;
+}
+
+.scene-cloud.is-right {
+  width: 220px;
+  height: 52px;
+  top: 86px;
+  right: 5%;
+}
+
+/* ==================== SHELL UTAMA ==================== */
+.app-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 16px 20px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 100vh;
+}
+
+.sky-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand-lockup {
+  min-width: 0;
+}
+
+.app-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3.6vw, 38px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-text);
+}
+
+.app-subtitle {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+.header-credit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.script-mark {
+  font-family: var(--font-script);
+  font-size: 28px;
+  line-height: 1;
+  color: var(--color-safe-dark);
+}
+
+.credit-tag {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+/* ==================== GRID KIOS + PAPAN TULIS ==================== */
+.kiosk-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(270px, 0.95fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.kiosk-stage-wrap {
+  min-width: 0;
+}
+
+/* ==================== 4 TAB PITA KERTAS MIRING ==================== */
+.ribbon-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0 12px;
+  position: relative;
+  z-index: 3;
+  margin-bottom: -6px;
+}
+
+.ribbon-tab {
+  min-height: var(--touch-min);
+  border: 3px solid var(--color-surface);
+  border-bottom: none;
+  border-radius: 12px 12px 4px 4px;
+  background: var(--color-tab-idle);
+  color: var(--color-text-on-accent);
+  font-family: var(--font-display);
+  font-size: clamp(15px, 1.9vw, 20px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: var(--prim-shadow-tab);
+  padding: 8px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.ribbon-tab:nth-child(odd) {
+  transform: rotate(-1.2deg);
+}
+
+.ribbon-tab:nth-child(even) {
+  transform: rotate(1.1deg);
+}
+
+.ribbon-tab:hover {
+  background: var(--color-tab-idle-hover);
+}
+
+.ribbon-tab.is-active {
+  background: var(--color-tab-active);
+  box-shadow: var(--prim-shadow-tab-active);
+  transform: rotate(-0.5deg) translateY(-4px);
+}
+
+/* ==================== BINGKAI JENDELA KIOS ==================== */
+.kiosk-frame {
+  background: var(--color-kiosk-frame);
+  border: var(--kiosk-border);
+  border-radius: var(--prim-radius-xl);
+  box-shadow: var(--kiosk-shadow);
+  padding: 14px 14px 8px;
+  position: relative;
+  z-index: 2;
+}
+
+.kiosk-inner {
+  background: var(--color-surface-warm);
+  border: 3px solid var(--color-kiosk-lip);
+  border-radius: var(--prim-radius-lg);
+  padding: 14px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* ==================== SUB-MENU KERTAS GANTUNG BIRU MUDA ==================== */
+.submenu-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.submenu-paper {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: var(--color-submenu-paper);
+  border: 2px solid var(--color-submenu-edge);
+  border-radius: 6px 6px 14px 14px;
+  padding: 6px 8px 9px;
+  box-shadow: var(--prim-shadow-tactile-sm);
+}
+
+.submenu-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid transparent;
+  border-radius: var(--prim-radius-sm);
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.submenu-btn:hover {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.submenu-btn.is-active {
+  background: var(--color-tab-idle);
+  color: var(--color-text-on-accent);
+  border-color: var(--color-tab-idle-shade);
+}
+
+.theme-heading-block {
+  min-width: 0;
+  text-align: right;
+}
+
+.theme-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.5vw, 26px);
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.15;
+}
+
+.theme-title-sub {
+  margin: 2px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+/* ==================== BAR SOAL TEBAK ==================== */
+.quiz-prompt-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--color-warn-soft);
+  border: 3px solid var(--color-star);
+  border-radius: var(--prim-radius-md);
+  padding: 12px 16px;
+}
+
+.quiz-prompt-copy {
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+.quiz-kicker {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-warn);
+}
+
+.quiz-prompt-text {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(19px, 2.4vw, 24px);
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.25;
+}
+
+.quiz-prompt-sub {
+  margin: 2px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+.quiz-replay-btn {
+  min-height: var(--touch-min);
+  padding: 0 18px;
+  border: 3px solid var(--color-tab-active-shade);
+  border-radius: var(--prim-radius-md);
+  background: var(--color-tab-active);
+  color: var(--color-text-on-accent);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--prim-shadow-tab-active);
+}
+
+/* ==================== PANGGUNG HOTSPOT TUBUH ==================== */
+.stage-host {
+  min-width: 0;
+}
+
+.hotspot-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 16px;
+  align-items: center;
+}
+
+.body-stage-box {
+  background: var(--color-surface);
+  border: 3px solid var(--color-border-soft);
+  border-radius: var(--prim-radius-lg);
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.body-hotspot-svg {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  display: block;
+}
+
+.hotspot-part {
+  cursor: pointer;
+  outline: none;
+}
+
+.hotspot-part .hit-area {
+  fill: transparent;
+  stroke: none;
+}
+
+.hotspot-part .hotspot-ring {
+  fill: rgba(245, 166, 35, 0.14);
+  stroke: var(--color-kiosk-lip);
+  stroke-width: 2.5;
+  stroke-dasharray: 5 4;
+  opacity: 0;
+  transition: opacity 150ms ease, fill 150ms ease;
+}
+
+.hotspot-part:hover .hotspot-ring,
+.hotspot-part:focus-visible .hotspot-ring {
+  opacity: 1;
+}
+
+.hotspot-part.is-active .hotspot-ring {
+  opacity: 1;
+  fill: rgba(194, 81, 10, 0.24);
+  stroke: var(--color-tab-active);
+  stroke-width: 3.5;
+  stroke-dasharray: none;
+}
+
+.hotspot-part.is-found .hotspot-ring {
+  opacity: 1;
+  fill: rgba(26, 94, 58, 0.2);
+  stroke: var(--color-safe);
+  stroke-width: 3;
+  stroke-dasharray: none;
+}
+
+.parts-pill-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.part-pill {
+  min-height: var(--touch-min);
+  padding: 8px 12px;
+  border: 3px solid var(--color-border-soft);
+  border-radius: var(--prim-radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 800;
+  font-size: 15px;
+  text-align: left;
+  box-shadow: var(--prim-shadow-tactile-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  transition: transform 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+
+.part-pill:hover {
+  border-color: var(--color-tab-idle);
+  transform: translateY(-2px);
+}
+
+.part-pill.is-active {
+  background: var(--color-tab-active);
+  border-color: var(--color-tab-active-shade);
+  color: var(--color-text-on-accent);
+}
+
+.part-pill-sub {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+/* ==================== GRID KARTU TEMA ==================== */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.card-grid.is-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.learn-card {
+  min-width: 0;
+  min-height: 170px;
+  padding: 14px 12px 16px;
+  border: var(--card-border);
+  border-radius: var(--prim-radius-lg);
+  background: var(--card-bg);
+  color: var(--color-text);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  gap: 8px;
+  transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease;
+}
+
+.learn-card:hover {
+  border-color: var(--color-tab-idle);
+  transform: translateY(-3px);
+}
+
+.learn-card.is-active {
+  border-color: var(--color-tab-active);
+  background: var(--color-surface-sand);
+}
+
+.learn-card.is-correct {
+  border-color: var(--color-safe);
+  background: var(--color-safe-soft);
+}
+
+.learn-card.is-quiz-choice {
+  min-height: 210px;
+  padding: 18px 14px;
+}
+
+.card-illus-svg {
+  width: 92px;
+  height: 92px;
+  flex-shrink: 0;
+}
+
+.card-label-primary {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+.card-label-secondary {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+/* ==================== BANNER PESAN AMAN ==================== */
+.safety-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--color-safe-tint);
+  border: 3px solid var(--color-safe);
+  border-radius: var(--prim-radius-md);
+  padding: 12px 14px;
+  color: var(--color-safe-dark);
+}
+
+.safety-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--color-safe);
+  color: var(--color-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.safety-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.safety-text-id,
+.safety-text-en {
+  margin: 0;
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.safety-text-en {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+/* ==================== BUNTING ==================== */
+.kiosk-bunting {
+  margin-top: 4px;
+  padding: 0 12px;
+}
+
+.kiosk-bunting svg {
+  width: 100%;
+  height: 26px;
+  display: block;
+}
+
+/* ==================== PAPAN TULIS KAYU ==================== */
+.chalkboard-panel {
+  min-width: 0;
+}
+
+.chalk-board {
+  background: var(--color-chalk-bg);
+  color: var(--color-text-on-dark);
+  border: var(--chalk-border);
+  border-radius: var(--prim-radius-lg);
+  box-shadow: var(--chalk-shadow);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.chalk-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 2px dashed rgba(255, 253, 247, 0.22);
+}
+
+.chalk-section:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.chalk-label {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-kiosk-frame);
+}
+
+.lang-toggle {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.lang-btn {
+  min-height: 44px;
+  border: 2px solid rgba(255, 253, 247, 0.35);
+  border-radius: var(--prim-radius-sm);
+  background: var(--color-chalk-surface);
+  color: var(--color-text-on-dark);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.lang-btn.is-active {
+  background: var(--color-kiosk-frame);
+  border-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.stars-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.chalk-mini-btn {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 2px solid rgba(255, 253, 247, 0.32);
+  border-radius: var(--prim-radius-sm);
+  background: transparent;
+  color: var(--color-text-on-dark);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.stars-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.star-slot {
+  width: 28px;
+  height: 28px;
+  color: rgba(255, 253, 247, 0.3);
+  justify-self: center;
+}
+
+.star-slot.is-filled {
+  color: var(--color-star);
+}
+
+.star-slot svg {
+  width: 100%;
+  height: 100%;
+}
+
+.stars-count {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-text-on-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.chalk-info-card {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: var(--prim-radius-md);
+  padding: 12px;
+  border-bottom: none;
+}
+
+.feedback-pill {
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: var(--prim-radius-sm);
+  font-size: 13px;
+  font-weight: 800;
+  background: var(--color-safe);
+  color: var(--color-surface);
+}
+
+.feedback-pill.is-try {
+  background: var(--color-kiosk-frame);
+  color: var(--color-text);
+}
+
+.info-primary {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-surface);
+}
+
+.info-secondary {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-submenu-paper);
+}
+
+.info-fungsi,
+.info-fungsi-en {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--color-text-on-dark);
+}
+
+.info-fungsi-en {
+  font-size: 13.5px;
+  color: var(--color-submenu-paper);
+}
+
+.chalk-speak-btn {
+  min-height: 46px;
+  margin-top: 4px;
+  border: 2px solid var(--color-surface);
+  border-radius: var(--prim-radius-sm);
+  background: var(--color-tab-idle);
+  color: var(--color-text-on-accent);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.chalk-teacher-note p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--color-text-on-dark);
+}
+
+/* ==================== BILAH KONTROL BAWAH ==================== */
+.bottom-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ctrl-btn {
+  min-height: var(--touch-lg);
+  padding: 10px 14px;
+  border: 3px solid var(--color-surface);
+  border-radius: var(--prim-radius-md);
+  background: var(--ctrl-bg);
+  color: var(--ctrl-fg);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: var(--ctrl-shadow);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.ctrl-btn:hover {
+  transform: translateY(-2px);
+}
+
+.ctrl-btn.is-accent {
+  background: var(--ctrl-bg-active);
+  box-shadow: var(--ctrl-shadow-active);
+}
+
+.ctrl-btn.is-muted {
+  background: var(--color-chalk-surface);
+  box-shadow: 0 4px 0 var(--color-chalk-bg);
+}
+
+.icon-slot,
+.icon-slot svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.icon-slot-sm,
+.icon-slot-sm svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.page-credit {
+  margin: 4px 0 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text);
+  background: rgba(255, 253, 247, 0.85);
+  border-radius: var(--prim-radius-pill);
+  padding: 6px 16px;
+  align-self: center;
+}
+
+.script-mark-sm {
+  font-family: var(--font-script);
+  font-size: 20px;
+  color: var(--color-safe-dark);
+}
+
+/* ==================== RESPONSIF ==================== */
+@media (max-width: 960px) {
+  .kiosk-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .theme-heading-block {
+    text-align: left;
+  }
+
+  .stars-row {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .app-shell {
+    padding: 12px 12px 24px;
+  }
+
+  .header-credit {
+    align-items: flex-start;
+  }
+
+  .hotspot-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bottom-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ribbon-tabs {
+    padding: 0 4px;
+    gap: 6px;
+  }
+
+  .ribbon-tab {
+    font-size: 14px;
+    min-height: 52px;
+  }
+
+  .stars-row {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .ribbon-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 6px;
+  }
+
+  .ribbon-tab {
+    border-bottom: 3px solid var(--color-surface);
+    border-radius: 10px;
+    transform: none;
+  }
+
+  .parts-pill-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .ribbon-tab,
+  .ribbon-tab.is-active {
+    transform: none;
+  }
+}
