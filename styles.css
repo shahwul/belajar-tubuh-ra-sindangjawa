@@ -353,6 +353,14 @@ a:focus-visible,
   align-items: center;
 }
 
+.hotspot-layout.is-quiz {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hotspot-layout.is-quiz .body-hotspot-svg {
+  max-width: 390px;
+}
+
 .body-stage-box {
   background: var(--color-surface);
   border: 3px solid var(--color-border-soft);

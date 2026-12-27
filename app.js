@@ -337,27 +337,30 @@
     if (!host || !theme) return;
 
     if (theme.tipe === "hotspot") {
+      const isQuiz = state.mode === "tebak" && !!state.question;
       const svgHtml = ART.renderBodyHotspotSvg({
         activeId: state.activeItemId || "",
         foundIds: state.foundIds,
       });
-      const pillsHtml = theme.items
-        .map((item) => {
-          const fmt = L.formatBilingual(item, state.langMode);
-          const isActive = item.id === state.activeItemId;
-          return `
-            <button type="button" class="part-pill${isActive ? " is-active" : ""}" data-select-id="${L.escapeHtml(item.id)}">
-              <span>${L.escapeHtml(fmt.primary)}</span>
-              ${fmt.secondary ? `<span class="part-pill-sub">${L.escapeHtml(fmt.secondary)}</span>` : ""}
-            </button>
-          `;
-        })
-        .join("");
+      const pillsHtml = isQuiz
+        ? ""
+        : theme.items
+            .map((item) => {
+              const fmt = L.formatBilingual(item, state.langMode);
+              const isActive = item.id === state.activeItemId;
+              return `
+                <button type="button" class="part-pill${isActive ? " is-active" : ""}" data-select-id="${L.escapeHtml(item.id)}">
+                  <span>${L.escapeHtml(fmt.primary)}</span>
+                  ${fmt.secondary ? `<span class="part-pill-sub">${L.escapeHtml(fmt.secondary)}</span>` : ""}
+                </button>
+              `;
+            })
+            .join("");
 
       host.innerHTML = `
-        <div class="hotspot-layout">
+        <div class="hotspot-layout${isQuiz ? " is-quiz" : ""}">
           <div class="body-stage-box">${svgHtml}</div>
-          <div class="parts-pill-grid" role="group" aria-label="Daftar bagian tubuh">${pillsHtml}</div>
+          ${isQuiz ? "" : `<div class="parts-pill-grid" role="group" aria-label="Daftar bagian tubuh">${pillsHtml}</div>`}
         </div>
       `;
 

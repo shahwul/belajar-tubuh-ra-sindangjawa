@@ -143,6 +143,7 @@
         tebakPrefixId: "Mana yang untuk",
         tebakPrefixEn: "Which one is for",
         accent: "blue",
+        hideQuizLabels: true,
         items: [
           {
             id: "melihat",

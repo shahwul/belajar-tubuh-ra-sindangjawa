@@ -96,7 +96,10 @@ test("escapeHtml dan aset SVG lokal menghasilkan output aman & lengkap", () => {
   });
 });
 
-test("revisi tampilan: tanpa kode proker, emosi tanpa label tebak, dan peta sentuhan aman jelas", () => {
+test("revisi tampilan: tanpa kode proker, kuis tubuh/indra/emosi tanpa label, dan peta sentuhan aman jelas", () => {
+  const indra = L.getThemeById(temaData.themes, "panca-indra");
+  assert.strictEqual(indra.hideQuizLabels, true);
+
   const emosi = L.getThemeById(temaData.themes, "emosi-dasar");
   assert.strictEqual(emosi.hideQuizLabels, true);
 
