@@ -94,7 +94,7 @@
                 </div>
                 <footer class="sheet-foot">
                   <span>Belajar Tubuh &amp; Diriku · RA Desa Sindangjawa</span>
-                  <span>KKN Terbang ke Puntang · SY-4</span>
+                  <span>KKN Terbang ke Puntang</span>
                 </footer>
               </section>
             `;
@@ -110,7 +110,7 @@
         return `
           <section class="doc-page" aria-label="Lembar Mewarnai dan Tunjuk Anggota Tubuh">
             <header class="sheet-head is-bw">
-              <h1 class="sheet-title">Lembar Mewarnai &amp; Kenali Anggota Tubuh (UL-5)</h1>
+              <h1 class="sheet-title">Lembar Mewarnai &amp; Kenali Anggota Tubuh</h1>
               <span class="sheet-kicker">Tulis nama bagian tubuh di kotak kosong lalu warnai</span>
             </header>
             <div class="sheet-body">
@@ -176,11 +176,11 @@
                 <div>Tanggal: <span class="student-line" style="min-width:30mm;"></span></div>
               </div>
               <div>
-                <h2 class="match-group-title">A. Panca Indra / Five Senses (UL-5)</h2>
+                <h2 class="match-group-title">A. Panca Indra / Five Senses</h2>
                 <div class="match-list">${renderRows(indra.items, indraLabels)}</div>
               </div>
               <div style="margin-top:4px;">
-                <h2 class="match-group-title">B. Emosi Dasar / Basic Emotions (UL-2)</h2>
+                <h2 class="match-group-title">B. Emosi Dasar / Basic Emotions</h2>
                 <div class="match-list">${renderRows(emosi.items, emosiLabels)}</div>
               </div>
             </div>
@@ -192,14 +192,65 @@
         `;
       }
 
+      function renderSafeTouchSheet() {
+        return `
+          <section class="doc-page" aria-label="Poster Panduan Sentuhan Aman">
+            <header class="sheet-head">
+              <h1 class="sheet-title">Panduan Sentuhan Aman — Tubuhku Milikku</h1>
+              <span class="sheet-kicker">Kenali bagian aman &amp; area pribadi bersama guru/orang tua</span>
+            </header>
+            <div class="sheet-body">
+              <div class="safe-print-figures">
+                <figure class="safe-print-fig">
+                  ${ART.renderSafeTouchBodySvg({ side: "front" })}
+                  <figcaption>Tampak Depan / Front</figcaption>
+                </figure>
+                <figure class="safe-print-fig">
+                  ${ART.renderSafeTouchBodySvg({ side: "back" })}
+                  <figcaption>Tampak Belakang / Back</figcaption>
+                </figure>
+              </div>
+              <div class="safe-print-legends">
+                <div class="safe-print-box is-safe">
+                  <h2>✓ Boleh Disentuh dengan Izin</h2>
+                  <p><strong>Kepala, bahu, tangan, lutut, dan kaki.</strong></p>
+                  <p>Contoh: salaman sopan, tepukan lembut saat menyapa, atau dibersihkan saat mandi dengan dampingan orang tua.</p>
+                </div>
+                <div class="safe-print-box is-private">
+                  <h2>× Area Pribadi — Tidak Boleh Disentuh</h2>
+                  <ul>
+                    <li><strong>1. Mulut</strong> (Mouth)</li>
+                    <li><strong>2. Dada</strong> (Chest)</li>
+                    <li><strong>3. Area kemaluan</strong> — tertutup celana dalam</li>
+                    <li><strong>4. Pantat</strong> — tertutup celana dalam</li>
+                  </ul>
+                  <p class="safe-print-note">Kecuali dibantu orang tua atau dokter yang ditemani orang tua.</p>
+                </div>
+              </div>
+              <div class="safe-print-banner">
+                ${L.escapeHtml(DATA.safetyMessage.id)}
+                <span>${L.escapeHtml(DATA.safetyMessage.en)}</span>
+              </div>
+            </div>
+            <footer class="sheet-foot">
+              <span>Aktivitas Kelas RA Desa Sindangjawa</span>
+              <span>KKN Terbang ke Puntang</span>
+            </footer>
+          </section>
+        `;
+      }
+
       function render() {
         const filterId = select.value;
         let html = renderFlashcardPages(filterId);
         if (filterId === "all") {
           html += renderBodyColoringSheet();
+          html += renderSafeTouchSheet();
           html += renderMatchingSheet();
         } else if (filterId === "anggota-tubuh") {
           html += renderBodyColoringSheet();
+        } else if (filterId === "sentuhan-aman") {
+          html += renderSafeTouchSheet();
         } else if (filterId === "panca-indra" || filterId === "emosi-dasar") {
           html += renderMatchingSheet();
         }

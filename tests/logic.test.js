@@ -1,3 +1,5 @@
+const fs = require("fs");
+const path = require("path");
 const assert = require("assert");
 const temaData = require("../data/tema.js");
 const L = require("../logic.js");
@@ -91,6 +93,32 @@ test("escapeHtml dan aset SVG lokal menghasilkan output aman & lengkap", () => {
       const cardSvg = Art.renderCardIllustration(it.id);
       assert.ok(cardSvg.startsWith("<svg"), `Missing SVG for ${it.id}`);
     });
+  });
+});
+
+test("revisi tampilan: tanpa kode proker, emosi tanpa label tebak, dan peta sentuhan aman jelas", () => {
+  const emosi = L.getThemeById(temaData.themes, "emosi-dasar");
+  assert.strictEqual(emosi.hideQuizLabels, true);
+
+  const aman = L.getThemeById(temaData.themes, "sentuhan-aman");
+  assert.strictEqual(aman.showSafeBodyMap, true);
+  assert.ok(aman.items[0].fungsiId.includes("Kepala"));
+  assert.ok(aman.items[1].fungsiId.includes("Mulut"));
+  assert.ok(aman.items[1].fungsiId.includes("dada"));
+  assert.ok(aman.items[1].fungsiId.includes("pantat"));
+
+  const frontSvg = Art.renderSafeTouchBodySvg({ side: "front" });
+  const backSvg = Art.renderSafeTouchBodySvg({ side: "back" });
+  ["1", "2", "3"].forEach((z) => {
+    assert.ok(frontSvg.includes(`data-private-zone="${z}"`), `Missing front zone ${z}`);
+  });
+  assert.ok(backSvg.includes('data-private-zone="4"'), "Missing back zone 4");
+
+  assert.strictEqual(temaData.meta.proker, undefined);
+  const rootDir = path.join(__dirname, "..");
+  ["index.html", "cetak-a4.html", "PANDUAN-GURU.md", "data/tema.js"].forEach((rel) => {
+    const content = fs.readFileSync(path.join(rootDir, rel), "utf8");
+    assert.strictEqual(/SY-\d+|UL-\d+/.test(content), false, `Found proker code in ${rel}`);
   });
 });
 

@@ -1,5 +1,5 @@
 /**
- * Satu-satunya file materi untuk "Belajar Tubuh & Diriku" (Proker SY-4 · UL-5 & UL-2).
+ * Satu-satunya file materi untuk "Belajar Tubuh & Diriku".
  * Untuk menambah tema baru: cukup duplikat 1 blok objek di array `themes` di bawah.
  * Mode Kenali, Mode Tebak, dan lembar cetak A4 otomatis ikut menampilkan tema baru.
  */
@@ -12,7 +12,6 @@
       judulEn: "Learn My Body & Feelings",
       program: "Terbang ke Puntang",
       desa: "Desa Sindangjawa, Kec. Dukupuntang, Kab. Cirebon",
-      proker: "SY-4 (kolaborasi UL-5 & UL-2)",
     },
     safetyMessage: {
       id: "Katakan TIDAK, menjauh, dan cerita ke guru atau orang tua.",
@@ -224,13 +223,14 @@
         tebakPrefixEn: "Choose the safe action:",
         accent: "green",
         showSafetyStrip: true,
+        showSafeBodyMap: true,
         items: [
           {
             id: "area-aman",
-            labelId: "Boleh Dirawat dengan Izin",
-            labelEn: "Safe Care With Permission",
-            fungsiId: "Salaman sopan, menepuk bahu, atau dirawat dokter didampingi orang tua.",
-            fungsiEn: "Polite handshakes, gentle shoulder pats, or doctor care with a parent beside you.",
+            labelId: "Boleh Disentuh dengan Izin",
+            labelEn: "Safe to Touch With Permission",
+            fungsiId: "Kepala, bahu, tangan, lutut, dan kaki boleh disentuh dengan izin, seperti salaman sopan atau tepukan lembut.",
+            fungsiEn: "Head, shoulders, hands, knees, and feet are safe with permission, like polite handshakes or gentle pats.",
             tanyaId: "Contoh sentuhan yang sopan dan aman adalah...",
             tanyaEn: "An example of safe and polite care is...",
             audioId: "",
@@ -238,10 +238,10 @@
           },
           {
             id: "area-pribadi",
-            labelId: "Bagian Pribadi Dijaga",
-            labelEn: "Protect Private Areas",
-            fungsiId: "Bagian yang tertutup pakaian dalam hanya boleh dirawat sendiri atau dibantu orang tua saat perlu.",
-            fungsiEn: "Areas covered by underwear are private and only cared for by you or a parent when needed.",
+            labelId: "Area Pribadi — Tidak Boleh",
+            labelEn: "Private Areas — Do Not Touch",
+            fungsiId: "Mulut, dada, area kemaluan (tertutup celana dalam), dan pantat tidak boleh disentuh orang lain, kecuali dibantu orang tua atau dokter yang ditemani orang tua.",
+            fungsiEn: "Mouth, chest, private area (covered by underwear), and bottom must not be touched by others, unless cared for by a parent or a doctor with a parent beside you.",
             tanyaId: "Bagian tubuh yang tertutup pakaian dalam harus...",
             tanyaEn: "Body parts covered by underwear should be...",
             audioId: "",
@@ -277,11 +277,12 @@
         tipe: "kartu",
         judulId: "Emosi Dasar",
         judulEn: "Basic Emotions",
-        instruksiGuruId: "Ajak anak meniru ekspresi wajah dan menceritakan kapan mereka merasakannya (UL-2).",
+        instruksiGuruId: "Ajak anak meniru ekspresi wajah dan menceritakan kapan mereka merasakannya.",
         instruksiGuruEn: "Invite children to make each face and share when they feel that way.",
         tebakPrefixId: "Mana wajah yang sedang",
         tebakPrefixEn: "Which face looks",
         accent: "orange",
+        hideQuizLabels: true,
         items: [
           {
             id: "senang",

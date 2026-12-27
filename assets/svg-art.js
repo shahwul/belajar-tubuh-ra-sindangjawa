@@ -234,7 +234,7 @@
 
       // 4 sentuhan aman
       "area-aman": `<circle cx="60" cy="60" r="44" fill="${fill("#E4F3EA")}" stroke="${fill("#1A5E3A")}" stroke-width="4"/><path d="M38 62 L52 76 L84 44" fill="none" stroke="${fill("#1A5E3A")}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`,
-      "area-pribadi": `<path d="M60 16 L96 30 L96 58 Q96 86 60 104 Q24 86 24 58 L24 30 Z" fill="${fill("#CBE7FA")}" stroke="${fill("#1D6FA5")}" stroke-width="4" stroke-linejoin="round"/><rect x="44" y="54" width="32" height="26" rx="6" fill="${fill("#FFFFFF")}" stroke="${ink}" stroke-width="3"/><path d="M50 54 L50 44 A10 10 0 0 1 70 44 L70 54" fill="none" stroke="${ink}" stroke-width="3.5"/>`,
+      "area-pribadi": `<path d="M60 16 L96 30 L96 58 Q96 86 60 104 Q24 86 24 58 L24 30 Z" fill="${fill("#FDECEA")}" stroke="${fill("#A52820")}" stroke-width="4" stroke-linejoin="round"/><line x1="44" y1="46" x2="76" y2="78" stroke="${fill("#A52820")}" stroke-width="7" stroke-linecap="round"/><line x1="76" y1="46" x2="44" y2="78" stroke="${fill("#A52820")}" stroke-width="7" stroke-linecap="round"/>`,
       "bilang-tidak": `<path d="M38 66 L38 36 A6 6 0 0 1 50 36 L50 54 L50 26 A6 6 0 0 1 62 26 L62 52 L62 30 A6 6 0 0 1 74 30 L74 56 L74 40 A6 6 0 0 1 86 40 L86 72 C86 90 74 100 58 100 C44 100 32 90 26 76 L20 62 A6 6 0 0 1 30 56 Z" fill="${fill("#FDECEA")}" stroke="${fill("#A52820")}" stroke-width="4" stroke-linejoin="round"/>`,
       "cerita-dewasa": `<circle cx="42" cy="40" r="16" fill="${fill("#F3C69F")}" stroke="${ink}" stroke-width="3.5"/><path d="M18 96 Q18 62 42 62 Q66 62 66 96 Z" fill="${fill("#1D6FA5")}" stroke="${ink}" stroke-width="3.5"/><circle cx="80" cy="54" r="12" fill="${fill("#F3C69F")}" stroke="${ink}" stroke-width="3.5"/><path d="M64 96 Q64 72 80 72 Q96 72 96 96 Z" fill="${fill("#F5A623")}" stroke="${ink}" stroke-width="3.5"/>`,
 
@@ -252,9 +252,113 @@
     return `<svg viewBox="0 0 120 120" class="card-illus-svg" aria-hidden="true">${body}</svg>`;
   }
 
+  function renderSafeTouchBodySvg(opts) {
+    const o = opts || {};
+    const side = o.side === "back" ? "back" : "front";
+    const bw = !!o.bw;
+    const ink = "#1B2733";
+    const skin = bw ? "#FFFFFF" : "#F3C69F";
+    const hair = bw ? "#FFFFFF" : "#3B281E";
+    const shirt = bw ? "#FFFFFF" : "#F4F6F4";
+    const shorts = bw ? "#FFFFFF" : "#E6EFF6";
+    const shoe = bw ? "#FFFFFF" : "#6B4226";
+    const safeFill = bw ? "#FFFFFF" : "#1A5E3A";
+    const safeStroke = bw ? ink : "#FFFFFF";
+    const safeMark = bw ? ink : "#FFFFFF";
+    const privFill = bw ? "#EAEAEA" : "rgba(165, 40, 32, 0.22)";
+    const privStroke = bw ? ink : "#A52820";
+    const privBadge = bw ? ink : "#A52820";
+
+    const safeCircle = (cx, cy) => `
+      <g>
+        <circle cx="${cx}" cy="${cy}" r="10.5" fill="${safeFill}" stroke="${safeStroke}" stroke-width="2.2"/>
+        <path d="M${cx - 4.5} ${cy + 0.5} L${cx - 1.2} ${cy + 3.8} L${cx + 4.8} ${cy - 3.2}" fill="none" stroke="${safeMark}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>`;
+
+    const privSquare = (cx, cy, num) => `
+      <g data-private-zone="${num}">
+        <rect x="${cx - 11}" y="${cy - 11}" width="22" height="22" rx="5" fill="${privBadge}" stroke="#FFFFFF" stroke-width="2.2"/>
+        <text x="${cx}" y="${cy + 4.5}" text-anchor="middle" font-family="Fredoka, Nunito, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">${num}</text>
+      </g>`;
+
+    const headDetails =
+      side === "front"
+        ? `
+          <circle cx="80" cy="60" r="7" fill="${skin}" stroke="${ink}" stroke-width="2.4"/>
+          <circle cx="140" cy="60" r="7" fill="${skin}" stroke="${ink}" stroke-width="2.4"/>
+          <ellipse cx="110" cy="59" rx="30" ry="29" fill="${skin}" stroke="${ink}" stroke-width="2.6"/>
+          <path d="M80 54 Q82 28 110 28 Q138 28 140 54 Q128 42 110 42 Q92 42 80 54 Z" fill="${hair}" stroke="${ink}" stroke-width="2.6" stroke-linejoin="round"/>
+          <circle cx="99" cy="57" r="3" fill="${ink}"/>
+          <circle cx="121" cy="57" r="3" fill="${ink}"/>
+          <path d="M102 72 Q110 79 118 72" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>
+          <!-- Zona 1: Mulut -->
+          <ellipse cx="110" cy="74" rx="13" ry="7.5" fill="${privFill}" stroke="${privStroke}" stroke-width="2.2" stroke-dasharray="3.5 2.5"/>
+          <line x1="123" y1="74" x2="156" y2="74" stroke="${privStroke}" stroke-width="2"/>
+          ${privSquare(168, 74, "1")}
+        `
+        : `
+          <circle cx="80" cy="60" r="7" fill="${skin}" stroke="${ink}" stroke-width="2.4"/>
+          <circle cx="140" cy="60" r="7" fill="${skin}" stroke="${ink}" stroke-width="2.4"/>
+          <ellipse cx="110" cy="59" rx="30" ry="29" fill="${hair}" stroke="${ink}" stroke-width="2.6"/>
+          <path d="M92 76 Q110 83 128 76" fill="none" stroke="${bw ? ink : "#2A1B13"}" stroke-width="2" stroke-linecap="round"/>
+        `;
+
+    const torsoZones =
+      side === "front"
+        ? `
+          <!-- Zona 2: Dada -->
+          <rect x="84" y="110" width="52" height="38" rx="10" fill="${privFill}" stroke="${privStroke}" stroke-width="2.4" stroke-dasharray="4.5 3"/>
+          ${privSquare(110, 129, "2")}
+          <!-- Zona 3: Area kemaluan (tertutup celana dalam) -->
+          <path d="M80 176 L140 176 L138 194 Q125 210 110 210 Q95 210 82 194 Z" fill="${privFill}" stroke="${privStroke}" stroke-width="2.4" stroke-dasharray="4.5 3"/>
+          ${privSquare(110, 191, "3")}
+        `
+        : `
+          <!-- Zona 4: Pantat (tertutup celana dalam) -->
+          <rect x="79" y="176" width="62" height="35" rx="11" fill="${privFill}" stroke="${privStroke}" stroke-width="2.4" stroke-dasharray="4.5 3"/>
+          ${privSquare(110, 193, "4")}
+        `;
+
+    return `
+      <svg viewBox="0 0 220 296" class="safe-body-svg" role="img" aria-label="${side === "front" ? "Peta tubuh tampak depan: bagian aman bertanda centang, area pribadi nomor 1 mulut, 2 dada, 3 area kemaluan" : "Peta tubuh tampak belakang: bagian aman bertanda centang, area pribadi nomor 4 pantat"}">
+        <!-- Lengan & tangan -->
+        <path d="M76 106 L46 168 L60 175 L82 128 Z" fill="${skin}" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M144 106 L174 168 L160 175 L138 128 Z" fill="${skin}" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/>
+        <circle cx="49" cy="176" r="10.5" fill="${skin}" stroke="${ink}" stroke-width="2.4"/>
+        <circle cx="171" cy="176" r="10.5" fill="${skin}" stroke="${ink}" stroke-width="2.4"/>
+
+        <!-- Kaki -->
+        <rect x="81" y="212" width="24" height="58" rx="9" fill="${skin}" stroke="${ink}" stroke-width="2.4"/>
+        <rect x="115" y="212" width="24" height="58" rx="9" fill="${skin}" stroke="${ink}" stroke-width="2.4"/>
+        <ellipse cx="90" cy="276" rx="18" ry="10" fill="${shoe}" stroke="${ink}" stroke-width="2.4"/>
+        <ellipse cx="130" cy="276" rx="18" ry="10" fill="${shoe}" stroke="${ink}" stroke-width="2.4"/>
+
+        <!-- Celana pendek sopan -->
+        <path d="M77 174 L143 174 L144 222 Q128 225 113 222 L110 214 L107 222 Q92 225 76 222 Z" fill="${shorts}" stroke="${ink}" stroke-width="2.6" stroke-linejoin="round"/>
+
+        <!-- Kaos tertutup sopan -->
+        <rect x="100" y="85" width="20" height="19" rx="6" fill="${skin}" stroke="${ink}" stroke-width="2.4"/>
+        <path d="M76 102 L144 102 L166 130 L150 144 L140 128 L143 174 L77 174 L80 128 L70 144 L54 130 Z" fill="${shirt}" stroke="${ink}" stroke-width="2.6" stroke-linejoin="round"/>
+
+        ${headDetails}
+        ${torsoZones}
+
+        <!-- Area aman (centang hijau bulat) -->
+        ${safeCircle(110, 26)}
+        ${safeCircle(67, 114)}
+        ${safeCircle(153, 114)}
+        ${safeCircle(49, 176)}
+        ${safeCircle(171, 176)}
+        ${safeCircle(93, 240)}
+        ${safeCircle(127, 240)}
+      </svg>
+    `;
+  }
+
   const api = {
     renderUiIcon,
     renderBodyHotspotSvg,
+    renderSafeTouchBodySvg,
     renderCardIllustration,
   };
 

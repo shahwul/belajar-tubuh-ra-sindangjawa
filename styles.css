@@ -131,12 +131,6 @@ a:focus-visible,
   color: var(--color-safe-dark);
 }
 
-.credit-tag {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--color-text-secondary);
-}
-
 /* ==================== GRID KIOS + PAPAN TULIS ==================== */
 .kiosk-layout {
   display: grid;
@@ -506,6 +500,162 @@ a:focus-visible,
   padding: 18px 14px;
 }
 
+.learn-card.is-picture-only {
+  justify-content: center;
+  min-height: 200px;
+}
+
+.learn-card.is-picture-only .card-illus-svg {
+  width: 132px;
+  height: 132px;
+}
+
+/* ==================== PETA BAGIAN TUBUH SENTUHAN AMAN ==================== */
+.safe-map-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 14px;
+  align-items: center;
+  background: var(--color-surface);
+  border: 3px solid var(--color-border-soft);
+  border-radius: var(--prim-radius-lg);
+  padding: 14px;
+  margin-bottom: 14px;
+  box-shadow: var(--prim-shadow-tactile-sm);
+}
+
+.safe-figures-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+
+.safe-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: var(--color-surface-warm);
+  border: 2px solid var(--color-border-soft);
+  border-radius: var(--prim-radius-md);
+  padding: 8px 6px;
+}
+
+.safe-body-svg {
+  width: 100%;
+  max-width: 170px;
+  height: auto;
+  display: block;
+}
+
+.safe-figure figcaption {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.safe-legend-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.safe-legend-box {
+  border-radius: var(--prim-radius-md);
+  padding: 10px 12px;
+  border: 2.5px solid var(--color-border-soft);
+}
+
+.safe-legend-box.is-safe {
+  background: var(--color-safe-soft);
+  border-color: var(--color-safe);
+}
+
+.safe-legend-box.is-private {
+  background: var(--color-alert-soft);
+  border-color: var(--color-alert);
+}
+
+.safe-legend-title {
+  margin: 0 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.safe-legend-box.is-safe .safe-legend-title {
+  color: var(--color-safe-dark);
+}
+
+.safe-legend-box.is-private .safe-legend-title {
+  color: var(--color-alert);
+}
+
+.legend-badge {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 17px;
+  line-height: 1;
+  color: var(--color-surface);
+}
+
+.legend-badge.is-safe {
+  border-radius: 50%;
+  background: var(--color-safe);
+}
+
+.legend-badge.is-safe svg {
+  width: 15px;
+  height: 15px;
+}
+
+.legend-badge.is-private {
+  border-radius: 5px;
+  background: var(--color-alert);
+}
+
+.safe-legend-body {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+.safe-private-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.safe-legend-note {
+  margin: 6px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--color-text-secondary);
+}
+
 .card-illus-svg {
   width: 92px;
   height: 92px;
@@ -866,8 +1016,14 @@ a:focus-visible,
     align-items: flex-start;
   }
 
-  .hotspot-layout {
+  .hotspot-layout,
+  .safe-map-panel {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .learn-card.is-picture-only .card-illus-svg {
+    width: 104px;
+    height: 104px;
   }
 
   .card-grid {

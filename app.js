@@ -1,5 +1,5 @@
 /**
- * Interaksi utama "Belajar Tubuh & Diriku" (Proker SY-4 · UL-5 & UL-2).
+ * Interaksi utama "Belajar Tubuh & Diriku".
  * 100% offline-ready: mendukung file MP3 lokal opsional, fallback Web Speech API (id-ID / en-US),
  * dan bunyi ceria sintetis Web Audio API tanpa dependency luar.
  */
@@ -381,23 +381,34 @@
     const isQuiz = state.mode === "tebak" && state.question;
     const list = isQuiz ? state.question.choices : theme.items;
     const gridClass = list.length === 4 ? "card-grid is-cols-2" : "card-grid";
+    const hideQuizLabels = isQuiz && !!theme.hideQuizLabels;
+    const safeMapHtml =
+      theme.showSafeBodyMap && !isQuiz ? renderSafeTouchMapHtml(state.langMode) : "";
 
     host.innerHTML = `
+      ${safeMapHtml}
       <div class="${gridClass}" role="group" aria-label="${L.escapeHtml(theme.judulId)}">
         ${list
-          .map((item) => {
+          .map((item, idx) => {
             const fmt = L.formatBilingual(item, state.langMode);
             const active = item.id === state.activeItemId;
             const correctMark = isQuiz && state.feedback && state.feedback.correct && item.id === state.question.target.id;
+            const showLabel = !hideQuizLabels || correctMark;
+            const ariaLabel = showLabel
+              ? `${fmt.primary}${fmt.secondary ? " / " + fmt.secondary : ""}`
+              : state.langMode === "en"
+              ? `Picture choice ${idx + 1}`
+              : `Pilihan gambar ${idx + 1}`;
             return `
               <button
                 type="button"
-                class="learn-card${isQuiz ? " is-quiz-choice" : ""}${active ? " is-active" : ""}${correctMark ? " is-correct" : ""}"
+                class="learn-card${isQuiz ? " is-quiz-choice" : ""}${!showLabel ? " is-picture-only" : ""}${active ? " is-active" : ""}${correctMark ? " is-correct" : ""}"
                 data-select-id="${L.escapeHtml(item.id)}"
+                aria-label="${L.escapeHtml(ariaLabel)}"
               >
                 ${ART.renderCardIllustration(item.id)}
-                <span class="card-label-primary">${L.escapeHtml(fmt.primary)}</span>
-                ${fmt.secondary ? `<span class="card-label-secondary">${L.escapeHtml(fmt.secondary)}</span>` : ""}
+                ${showLabel ? `<span class="card-label-primary">${L.escapeHtml(fmt.primary)}</span>` : ""}
+                ${showLabel && fmt.secondary ? `<span class="card-label-secondary">${L.escapeHtml(fmt.secondary)}</span>` : ""}
               </button>
             `;
           })
@@ -408,6 +419,79 @@
     host.querySelectorAll("[data-select-id]").forEach((btn) => {
       btn.addEventListener("click", () => handleItemChoice(btn.dataset.selectId));
     });
+  }
+
+  function renderSafeTouchMapHtml(langMode) {
+    const isEn = langMode === "en";
+    const isBoth = langMode === "both";
+    const frontTitle = isEn ? "Front" : isBoth ? "Tampak Depan · Front" : "Tampak Depan";
+    const backTitle = isEn ? "Back" : isBoth ? "Tampak Belakang · Back" : "Tampak Belakang";
+    const safeHead = isEn
+      ? "Safe With Permission"
+      : isBoth
+      ? "Boleh dengan Izin · Safe"
+      : "Boleh dengan Izin";
+    const safeParts = isEn
+      ? "Head, shoulders, hands, knees, and feet (e.g. polite handshake or gentle pat)."
+      : isBoth
+      ? "Kepala, bahu, tangan, lutut, kaki (Head, shoulders, hands, knees, feet)."
+      : "Kepala, bahu, tangan, lutut, dan kaki (mis. salaman sopan atau tepukan lembut).";
+    const privHead = isEn
+      ? "Private Areas — Do Not Touch"
+      : isBoth
+      ? "Area Pribadi · Do Not Touch"
+      : "Area Pribadi — Tidak Boleh";
+    const privList = isEn
+      ? [
+          "1. Mouth",
+          "2. Chest",
+          "3. Private area (covered by underwear)",
+          "4. Bottom (covered by underwear)",
+        ]
+      : isBoth
+      ? [
+          "1. Mulut (Mouth)",
+          "2. Dada (Chest)",
+          "3. Area kemaluan / celana dalam (Private area)",
+          "4. Pantat (Bottom)",
+        ]
+      : [
+          "1. Mulut",
+          "2. Dada",
+          "3. Area kemaluan (tertutup celana dalam)",
+          "4. Pantat (tertutup celana dalam)",
+        ];
+    const privNote = isEn
+      ? "Only you, or a parent / doctor with a parent beside you, may help clean or check these areas."
+      : "Kecuali dibantu orang tua atau dokter yang ditemani orang tua.";
+
+    return `
+      <section class="safe-map-panel" aria-label="${isEn ? "Safe and private body parts guide" : "Panduan bagian tubuh aman dan area pribadi"}">
+        <div class="safe-figures-grid">
+          <figure class="safe-figure">
+            ${ART.renderSafeTouchBodySvg({ side: "front" })}
+            <figcaption>${L.escapeHtml(frontTitle)}</figcaption>
+          </figure>
+          <figure class="safe-figure">
+            ${ART.renderSafeTouchBodySvg({ side: "back" })}
+            <figcaption>${L.escapeHtml(backTitle)}</figcaption>
+          </figure>
+        </div>
+        <div class="safe-legend-stack">
+          <div class="safe-legend-box is-safe">
+            <p class="safe-legend-title"><span class="legend-badge is-safe" aria-hidden="true">${ART.renderUiIcon("check")}</span><span>${L.escapeHtml(safeHead)}</span></p>
+            <p class="safe-legend-body">${L.escapeHtml(safeParts)}</p>
+          </div>
+          <div class="safe-legend-box is-private">
+            <p class="safe-legend-title"><span class="legend-badge is-private" aria-hidden="true">×</span><span>${L.escapeHtml(privHead)}</span></p>
+            <ul class="safe-private-list">
+              ${privList.map((txt) => `<li>${L.escapeHtml(txt)}</li>`).join("")}
+            </ul>
+            <p class="safe-legend-note">${L.escapeHtml(privNote)}</p>
+          </div>
+        </div>
+      </section>
+    `;
   }
 
   function renderAll() {

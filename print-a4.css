@@ -343,6 +343,116 @@ body {
   color: var(--color-text-secondary);
 }
 
+/* ==================== POSTER SENTUHAN AMAN ==================== */
+.safe-print-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8mm;
+  padding: 4mm 2mm;
+}
+
+.safe-print-fig {
+  margin: 0;
+  border: 1.5px solid var(--color-border-soft);
+  border-radius: 12px;
+  padding: 5mm 4mm 3mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3mm;
+  background: var(--color-surface-warm);
+}
+
+.safe-print-fig svg {
+  width: 100%;
+  max-width: 78mm;
+  max-height: 112mm;
+  height: auto;
+}
+
+.safe-print-fig figcaption {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.safe-print-legends {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6mm;
+  margin-top: 2mm;
+}
+
+.safe-print-box {
+  border-radius: 10px;
+  padding: 4.5mm 5mm;
+  border: 2px solid var(--color-border-soft);
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+
+.safe-print-box.is-safe {
+  background: var(--color-safe-soft);
+  border-color: var(--color-safe);
+}
+
+.safe-print-box.is-private {
+  background: var(--color-alert-soft);
+  border-color: var(--color-alert);
+}
+
+.safe-print-box h2 {
+  margin: 0 0 3mm;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.safe-print-box.is-safe h2 {
+  color: var(--color-safe-dark);
+}
+
+.safe-print-box.is-private h2 {
+  color: var(--color-alert);
+}
+
+.safe-print-box p,
+.safe-print-box ul {
+  margin: 0 0 2mm;
+}
+
+.safe-print-box ul {
+  padding-left: 16px;
+}
+
+.safe-print-note {
+  font-size: 9.5px;
+  color: var(--color-text-secondary);
+}
+
+.safe-print-banner {
+  margin-top: 4mm;
+  border: 2.5px solid var(--color-safe);
+  background: var(--color-safe-tint);
+  border-radius: 10px;
+  padding: 4.5mm 6mm;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-safe-dark);
+}
+
+.safe-print-banner span {
+  display: block;
+  margin-top: 1.5mm;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
 @media print {
   html,
   body {

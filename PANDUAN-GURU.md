@@ -1,6 +1,6 @@
 # Panduan Guru — Belajar Tubuh & Diriku (RA Desa Sindangjawa)
 
-Proker **SY-4** · Kolaborasi **UL-5** (Anggota Tubuh & Sentuhan Aman) & **UL-2** (Emosi Dasar) · KKN *Terbang ke Puntang*.
+Media belajar interaktif bilingual untuk anak RA Desa Sindangjawa · KKN *Terbang ke Puntang*.
 
 ## 1. Cara Membuka di Kelas (100% Offline, Tanpa Login)
 1. Salin satu folder **`belajar-tubuh-ra`** ke laptop atau tablet guru (tidak perlu koneksi internet).
