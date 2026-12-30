@@ -9,7 +9,7 @@ Media belajar interaktif bilingual untuk anak RA Desa Sindangjawa · KKN *Terban
 4. Pilih bahasa di papan tulis kanan: **`ID`** (Indonesia), **`EN`** (Inggris), atau **`ID+EN`** (keduanya).
 
 ## 2. Alur Pemakaian Bersama Anak Usia 4–6 Tahun
-- **Mode `KENALI` (5–10 menit):** guru/anak bergantian mengetuk tab **`TUBUH`**, **`INDRA`**, **`AMAN`**, atau **`EMOSI`**. Ajak anak menirukan pengucapan kata dan gerakan (mis. memegang telinga atau tersenyum).
+- **Mode `KENALI` (5–10 menit):** guru/anak bergantian mengetuk tab **`TUBUH`**, **`INDRA`**, **`AMAN`**, **`EMOSI`**, atau **`BERSIH`**. Ajak anak menirukan pengucapan kata dan gerakan (mis. memegang telinga, tersenyum, atau gerakan mencuci tangan).
 - **Mode `TEBAK` (5–10 menit):** suara membacakan pertanyaan, anak mengetuk gambar yang sesuai. Setiap jawaban benar menambah **Bintang Ceria**; jika belum tepat, tidak ada nilai merah atau hukuman.
 - **Khusus tema `AMAN` ("Tubuhku Milikku"):** sampaikan dengan tenang dan lembut. Tekankan pesan utama: *"Katakan TIDAK, menjauh, dan cerita ke guru atau orang tua."* Yakinkan anak bahwa mereka tidak pernah salah saat bercerita.
 - **Aktivitas kertas (`CETAK A4`):** klik **`CETAK A4`** untuk mencetak kartu flashcard bilingual (bergaris potong), lembar mewarnai anggota tubuh, dan lembar menjodohkan hitam-putih hemat tinta.

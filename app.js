@@ -383,7 +383,12 @@
     // Tipe "kartu"
     const isQuiz = state.mode === "tebak" && state.question;
     const list = isQuiz ? state.question.choices : theme.items;
-    const gridClass = list.length === 4 ? "card-grid is-cols-2" : "card-grid";
+    const gridClass =
+      list.length === 4
+        ? "card-grid is-cols-2"
+        : list.length === 8
+        ? "card-grid is-cols-4"
+        : "card-grid";
     const hideQuizLabels = isQuiz && !!theme.hideQuizLabels;
     const safeMapHtml =
       theme.showSafeBodyMap && !isQuiz ? renderSafeTouchMapHtml(state.langMode) : "";

@@ -143,11 +143,11 @@ a:focus-visible,
   min-width: 0;
 }
 
-/* ==================== 4 TAB PITA KERTAS MIRING ==================== */
+/* ==================== 5 TAB PITA KERTAS MIRING ==================== */
 .ribbon-tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
   padding: 0 12px;
   position: relative;
   z-index: 3;
@@ -162,7 +162,7 @@ a:focus-visible,
   background: var(--color-tab-idle);
   color: var(--color-text-on-accent);
   font-family: var(--font-display);
-  font-size: clamp(15px, 1.9vw, 20px);
+  font-size: clamp(13px, 1.55vw, 18px);
   font-weight: 700;
   letter-spacing: 0.04em;
   box-shadow: var(--prim-shadow-tab);
@@ -468,6 +468,21 @@ a:focus-visible,
 
 .card-grid.is-cols-2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.card-grid.is-cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.card-grid.is-cols-4 .learn-card {
+  min-height: 158px;
+  padding: 12px 10px 14px;
+}
+
+.card-grid.is-cols-4 .card-illus-svg {
+  width: 80px;
+  height: 80px;
 }
 
 .learn-card {
@@ -1034,7 +1049,8 @@ a:focus-visible,
     height: 104px;
   }
 
-  .card-grid {
+  .card-grid,
+  .card-grid.is-cols-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1057,7 +1073,7 @@ a:focus-visible,
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 500px) {
   .ribbon-tabs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     margin-bottom: 6px;
@@ -1069,6 +1085,12 @@ a:focus-visible,
     transform: none;
   }
 
+  .ribbon-tab:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 420px) {
   .parts-pill-grid {
     grid-template-columns: minmax(0, 1fr);
   }

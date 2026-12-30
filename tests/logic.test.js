@@ -12,17 +12,18 @@ function test(name, fn) {
   console.log(`[PASS] ${name}`);
 }
 
-test("Skema data/tema.js valid dan memuat 4 tema wajib", () => {
+test("Skema data/tema.js valid dan memuat 5 tema wajib", () => {
   const res = L.validateThemes(temaData.themes);
   assert.strictEqual(res.valid, true, res.errors.join("; "));
   assert.deepStrictEqual(
     temaData.themes.map((t) => t.id),
-    ["anggota-tubuh", "panca-indra", "sentuhan-aman", "emosi-dasar"]
+    ["anggota-tubuh", "panca-indra", "sentuhan-aman", "emosi-dasar", "kebersihan-tubuh"]
   );
   assert.strictEqual(temaData.themes[0].items.length, 10);
   assert.strictEqual(temaData.themes[1].items.length, 5);
   assert.strictEqual(temaData.themes[2].items.length, 4);
   assert.strictEqual(temaData.themes[3].items.length, 6);
+  assert.strictEqual(temaData.themes[4].items.length, 8);
 });
 
 test("validateThemes menolak data rusak / kurang item", () => {
@@ -122,6 +123,28 @@ test("revisi tampilan: tanpa kode proker, kuis tubuh/indra/emosi tanpa label, da
   ["index.html", "cetak-a4.html", "PANDUAN-GURU.md", "data/tema.js"].forEach((rel) => {
     const content = fs.readFileSync(path.join(rootDir, rel), "utf8");
     assert.strictEqual(/SY-\d+|UL-\d+/.test(content), false, `Found proker code in ${rel}`);
+  });
+});
+
+test("tema kebersihan-tubuh: 8 item bilingual, kuis tanpa label, 8 SVG khusus (warna & bw), dan 1 halaman A4", () => {
+  const bersih = L.getThemeById(temaData.themes, "kebersihan-tubuh");
+  assert.strictEqual(bersih.tabLabel, "BERSIH");
+  assert.strictEqual(bersih.tipe, "kartu");
+  assert.strictEqual(bersih.hideQuizLabels, true);
+  assert.strictEqual(bersih.items.length, 8);
+  assert.strictEqual(L.chunkArray(bersih.items, 8).length, 1);
+
+  const fallbackColor = Art.renderCardIllustration("__missing__");
+  const fallbackBw = Art.renderCardIllustration("__missing__", { bw: true });
+  bersih.items.forEach((it) => {
+    assert.ok(it.tanyaId && it.tanyaId.trim().length > 0, `Missing tanyaId for ${it.id}`);
+    assert.ok(it.tanyaEn && it.tanyaEn.trim().length > 0, `Missing tanyaEn for ${it.id}`);
+    const svgColor = Art.renderCardIllustration(it.id);
+    const svgBw = Art.renderCardIllustration(it.id, { bw: true });
+    assert.ok(svgColor.startsWith("<svg") && svgColor !== fallbackColor, `Missing custom SVG for ${it.id}`);
+    assert.ok(svgBw.startsWith("<svg") && svgBw !== fallbackBw, `Missing custom BW SVG for ${it.id}`);
+    assert.strictEqual(/<text\b/i.test(svgColor), false, `Unexpected <text> inside SVG for ${it.id}`);
+    assert.strictEqual(/<text\b/i.test(svgBw), false, `Unexpected <text> inside BW SVG for ${it.id}`);
   });
 });
 
